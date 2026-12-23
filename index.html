@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A-BURGER</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="bar"></div>
+    <nav class="nav">
+      <div class="logo"><a href="#">A-BURGER</a></div>
+
+      <div class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="humberger" id="menuBtn" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <button class="theme-toggle" id="themeBtn" aria-label="Toggle Theme">
+          <div class="toggle-circle">
+            <svg
+              class="sun-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg
+              class="moon-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero-section" id="hero">
+        <div class="canvas-container">
+          <canvas id="hero-canvas"></canvas>
+
+          <div class="hero-text-overlay">
+            <div class="hero-text text-1">
+              <span class="badge">EST. 2015</span>
+              <h1>Crafted With Passion</h1>
+              <p>
+                Our journey began with a simple vision: crafting the ultimate
+                gourmet burger experience using local prime ingredients.
+              </p>
+            </div>
+
+            <div class="hero-text text-2">
+              <span class="badge">100% FRESH</span>
+              <h1>Artisanal Quality</h1>
+              <p>
+                Every layer is carefully prepared daily — from custom ground
+                beef to fresh organic produce and baked brioche buns.
+              </p>
+            </div>
+
+            <div class="hero-text text-3">
+              <span class="badge">OUR LEGACY</span>
+              <h1>A Taste of Excellence</h1>
+              <p>
+                Over a decade of culinary perfection, delivering an unmatched
+                flavor journey layer by layer in every single bite.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-section" id="menu">
+        <div class="menu-header">
+          <span class="menu-badge">OUR MENU</span>
+          <h2>Explore Our Crafts</h2>
+          <p>
+            Handcrafted gourmet burgers made with fresh, premium ingredients
+            daily.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <div class="burger-card">
+            <div class="burger-img">
+              <img
+                src="src/A-Signature.webp"
+                alt="A-Signature Burger"
+                loading="lazy"
+              />
+            </div>
+            <div class="burger-info">
+              <h3>A-Signature</h3>
+              <p>
+                Double prime beef, smoked cheddar, house sauce, toasted brioche.
+              </p>
+              <div class="burger-footer">
+                <span class="price">$12.99</span>
+                <button class="order-btn">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="burger-card">
+            <div class="burger-img">
+              <img
+                src="src/Smoky BBQ.webp"
+                alt="Smoky BBQ Burger"
+                loading="lazy"
+              />
+            </div>
+            <div class="burger-info">
+              <h3>Smoky BBQ</h3>
+              <p>
+                Beef patty, crispy bacon, caramelized onion, smoky BBQ glaze.
+              </p>
+              <div class="burger-footer">
+                <span class="price">$14.50</span>
+                <button class="order-btn">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="burger-card">
+            <div class="burger-img">
+              <img
+                src="src/Truffle Master.webp"
+                alt="Truffle Mushroom Burger"
+                loading="lazy"
+              />
+            </div>
+            <div class="burger-info">
+              <h3>Truffle Master</h3>
+              <p>Angus beef, swiss cheese, sautéed mushrooms, truffle aioli.</p>
+              <div class="burger-footer">
+                <span class="price">$15.99</span>
+                <button class="order-btn">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="burger-card">
+            <div class="burger-img">
+              <img
+                src="src/Crispy Chicken Zinger.webp"
+                alt="Crispy Chicken Zinger"
+                loading="lazy"
+              />
+            </div>
+            <div class="burger-info">
+              <h3>Crispy Chicken Zinger</h3>
+              <p>
+                Crispy fried chicken breast, spicy mayo, crunchy lettuce,
+                pickles.
+              </p>
+              <div class="burger-footer">
+                <span class="price">$13.99</span>
+                <button class="order-btn">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="burger-card">
+            <div class="burger-img">
+              <img
+                src="src/Double Smash Deluxe.webp"
+                alt="Double Smash Deluxe"
+                loading="lazy"
+              />
+            </div>
+            <div class="burger-info">
+              <h3>Double Smash Deluxe</h3>
+              <p>
+                Two smashed beef patties, double American cheese, special sauce.
+              </p>
+              <div class="burger-footer">
+                <span class="price">$16.49</span>
+                <button class="order-btn">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="burger-card">
+            <div class="burger-img">
+              <img
+                src="src/Spicy Jalapeño Crunch.webp"
+                alt="Spicy Jalapeño Crunch"
+                loading="lazy"
+              />
+            </div>
+            <div class="burger-info">
+              <h3>Spicy Jalapeño Crunch</h3>
+              <p>
+                Spicy beef patty, fresh jalapeños, pepper jack cheese, chipotle
+                aioli.
+              </p>
+              <div class="burger-footer">
+                <span class="price">$14.99</span>
+                <button class="order-btn">Order Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="contact-container">
+          <div class="contact-header">
+            <span class="contact-badge">GET IN TOUCH</span>
+            <h2>Visit Us or Order Direct</h2>
+            <p>
+              Craving a burger? Stop by our location or place your phone order
+              for fast pickup.
+            </p>
+          </div>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="contact-icon">📍</div>
+              <h3>Location & Hours</h3>
+              <p>123 Gourmet Street, Downtown</p>
+              <span class="highlight-text"
+                >Open Daily: 12:00 PM - 12:00 AM</span
+              >
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon">📞</div>
+              <h3>Direct Orders</h3>
+              <p>Call us directly for fast takeaway</p>
+              <a href="tel:+123456789" class="contact-link">+123 456 7890</a>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon">🍔</div>
+              <h3>Follow A-BURGER</h3>
+              <p>Check out our daily specials & stories</p>
+              <div class="social-links">
+                <!-- Instagram -->
+                <a href="#" aria-label="Instagram">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect
+                      x="2"
+                      y="2"
+                      width="20"
+                      height="20"
+                      rx="5"
+                      ry="5"
+                    ></rect>
+                    <path
+                      d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                    ></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  Instagram
+                </a>
+
+                <!-- Facebook -->
+                <a href="#" aria-label="Facebook">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                    ></path>
+                  </svg>
+                  Facebook
+                </a>
+
+                <!-- TikTok -->
+                <a href="#" aria-label="TikTok">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 3.18-4.51v-3.5a6.33 6.33 0 0 0-5.39 10.69 6.33 6.33 0 0 0 10.86-4.42V8.69a8.18 8.18 0 0 0 4.77 1.53V6.79a4.83 4.83 0 0 1-1-.1z"
+                    />
+                  </svg>
+                  TikTok
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <footer class="site-footer">
+            <p>© 2026 <strong>A-BURGER</strong>. All rights reserved.</p>
+            <p class="developer-credit">
+              Crafted with passion by
+              <a
+                href="https://github.|com/Siki-Miki"
+                target="_blank"
+                rel="noopener"
+                >Ali</a
+              >
+            </p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- مكتبات GSAP والـ Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

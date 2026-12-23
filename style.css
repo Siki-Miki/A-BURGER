@@ -1,0 +1,712 @@
+/* ==========================================================================
+   Theme Variables
+   ========================================================================== */
+:root {
+    /* خلفيات داكنة دافئة (مستوحاة من الشوي والقطع المكرملة) */
+    --bg-main: #0c0a09;
+    --bg-surface: #1c1917;
+    --text-main: #fafaf9;
+    --text-muted: #a8a29e;
+    --border-color: rgba(255, 255, 255, 0.08);
+
+    /* البرتقالي والأصفر الذهبي (Food Colors) */
+    --primary-color: #f97316;
+    --primary-hover: #ea580c;
+    --accent-color: #f59e0b;
+
+    --nav-bg: rgba(28, 25, 23, 0.65);
+    --toggle-bg: rgba(249, 115, 22, 0.15);
+    --icon-color: #f97316;
+    --circle-bg: #0c0a09;
+
+    --card-bg: rgba(28, 25, 23, 0.75);
+
+    --font-main: 'Roboto', system-ui, sans-serif;
+    --radius-sm: 4px;
+    --radius-md: 12px;
+    --transition-speed: 0.3s;
+}
+
+body.dark {
+    /* خلفيات فاتحة كريمیة ودافئة (Warm Creamy Light Mode) */
+    --bg-main: #fff7ed;
+    --bg-surface: #ffffff;
+    --text-main: #1c1917;
+    --text-muted: #78716c;
+    --border-color: rgba(28, 25, 23, 0.08);
+
+    --primary-color: #ea580c;
+    --primary-hover: #c2410c;
+    --accent-color: #d97706;
+
+    --nav-bg: rgba(255, 255, 255, 0.65);
+    --toggle-bg: rgba(234, 88, 12, 0.1);
+    --icon-color: #d97706;
+    --circle-bg: #ffffff;
+
+    --card-bg: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   Reset & Accessibility
+   ========================================================================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-main);
+}
+
+a {
+    color: var(--text-main);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--primary-color);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+li {
+    list-style: none;
+}
+
+button {
+    font: inherit;
+}
+
+/* إمكانية الوصول (Focus Styles) */
+a:focus-visible, button:focus-visible {
+    outline: 2px dashed var(--primary-color);
+    outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Components & Nav
+   ========================================================================== */
+.bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--primary-color);
+    height: 5px;
+    width: 0;
+    z-index: 9999;
+    transition: width .4s linear;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 2px;
+    left: 0;
+    width: 100%;
+    padding: 15px 5%;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--primary-color);
+    border-top: none;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    border-radius: 0 0 100px 100px;
+    z-index: 1000;
+    transition: background var(--transition-speed), border var(--transition-speed);
+}
+
+.nav .logo {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text-main);
+    transition: transform var(--transition-speed);
+}
+
+.nav .logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.humberger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: none;
+    border: none;
+    outline: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.humberger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-main);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease-in-out;
+}
+
+.humberger.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.humberger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.humberger.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.theme-toggle {
+    background: var(--toggle-bg);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid var(--border-color);
+    width: 60px;
+    height: 32px;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toggle-circle {
+    width: 24px;
+    height: 24px;
+    background: var(--circle-bg);
+    border-radius: 50%;
+    position: absolute;
+    left: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    color: var(--icon-color);
+}
+
+.sun-icon, .moon-icon {
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    transition: all 0.4s ease;
+}
+
+.moon-icon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0);
+}
+
+body.dark .toggle-circle {
+    left: calc(100% - 28px);
+}
+
+body.dark .sun-icon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0);
+}
+
+body.dark .moon-icon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+
+/* ==========================================================================
+   Hero & Canvas Section
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    height: 450vh;
+    width: 100%;
+    background-color: var(--bg-main);
+}
+
+.canvas-container {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#hero-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-text-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    padding: 0 8%;
+    /* تم إزالة display: flex لتسهيل التموضع المطلق (Absolute) */
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%; /* التوسيط العمودي */
+    max-width: 380px;
+    width: 85%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    opacity: 0;
+    
+    /* استخدام المتغيرات لحل مشكلة تعارض الـ Transform */
+    --x: 0;
+    --y: -50%;
+    transform: translate(var(--x), var(--y));
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    will-change: transform, opacity; /* تحسين أداء الحركة */
+}
+
+.hero-text.text-1 {
+    right: 8%;
+    text-align: right;
+    --x: 30px;
+}
+
+.hero-text.text-2 {
+    left: 8%;
+    text-align: left;
+    --x: -30px;
+}
+
+.hero-text.text-3 {
+    right: 8%;
+    text-align: right;
+    --x: 30px;
+}
+
+/* التفعيل يقوم بتصفير المتغير --x فقط مع الإبقاء على --y للتوسيط */
+.hero-text.active {
+    opacity: 1;
+    --x: 0;
+}
+
+.hero-text .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--primary-color);
+    color: #000;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.hero-text h1 {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+.hero-text p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* ==========================================================================
+   Menu Section Styling
+   ========================================================================== */
+.menu-section {
+    padding: 100px 8% 80px;
+    background-color: var(--bg-surface);
+    transition: background-color var(--transition-speed);
+}
+
+.menu-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px;
+}
+
+.menu-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--toggle-bg);
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.menu-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.menu-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* شبكة الكروت */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.burger-card {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.burger-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary-color);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.burger-img {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.05);
+}
+
+.burger-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.burger-card:hover .burger-img img {
+    transform: scale(1.08);
+}
+
+.burger-info {
+    padding: 22px;
+}
+
+.burger-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.burger-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.burger-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.order-btn {
+    padding: 8px 18px;
+    background: var(--primary-color);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition-speed), transform 0.2s ease;
+}
+
+.order-btn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.03);
+}
+
+/* ==========================================================================
+   Contact Section & Footer Styling
+   ========================================================================== */
+.contact-section {
+    padding: 90px 8% 40px;
+    background-color: var(--bg-main);
+    border-top: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed);
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px;
+}
+
+.contact-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--toggle-bg);
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.contact-header h2 {
+    font-size: 2.3rem;
+    margin-bottom: 10px;
+}
+
+.contact-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 70px;
+}
+
+.contact-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.contact-icon {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.contact-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.highlight-text {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.contact-link {
+    display: inline-block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    transition: color 0.2s ease;
+}
+
+.contact-link:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.social-links a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    background: var(--toggle-bg);
+    color: var(--primary-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.social-links a:hover {
+    background: var(--primary-color);
+    color: #000;
+}
+
+.site-footer {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.site-footer strong {
+    color: var(--primary-color);
+}
+.developer-credit {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.developer-credit a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s ease, text-decoration 0.2s ease;
+}
+
+.developer-credit a:hover {
+    text-decoration: underline;
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Mobile Dropdown Menu
+   ========================================================================== */
+@media (max-width: 768px) {
+    .nav {
+        padding: 15px 20px;
+        border-radius: 0 0 28px 28px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        position: absolute;
+        top: calc(100% + 14px);
+        right: 0;
+        width: min(260px, calc(100vw - 40px));
+        padding: 14px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px) scale(0.98);
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        z-index: 1003;
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+    }
+
+    .humberger {
+        display: flex !important;
+    }
+
+    /* تعديل التموضع للهاتف بشكل يناسب المتغيرات الجديدة */
+    .hero-text.text-1,
+    .hero-text.text-2,
+    .hero-text.text-3 {
+        left: 5%;
+        right: 5%;
+        width: 90%;
+        max-width: none;
+        text-align: center; 
+        top: auto;
+        bottom: 10%;
+        --y: 30px; /* حركة ظهور النص من الأسفل في الهاتف */
+        --x: 0;
+    }
+    
+    .hero-text.active {
+        --y: 0;
+    }
+}
